@@ -12,7 +12,7 @@
 الباسورد الصحيح موجود داخل wordlist.txt (جرب تلقاه بـ Hydra بدل ما تقرأه هنا)
 """
 
-from flask import Flask, request
+from flask import Flask, request, Response
 
 app = Flask(__name__)
 
@@ -36,7 +36,7 @@ LOGIN_PAGE = """
 
 @app.route("/", methods=["GET"])
 def index():
-    return LOGIN_PAGE
+    return Response(LOGIN_PAGE, mimetype="text/html")
 
 @app.route("/login", methods=["POST"])
 def login():
